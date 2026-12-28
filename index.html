@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>가디언 프론티어 보석 계산기</title>
 
   <!-- PWA / 모바일 웹앱 메타 태그 -->
-  <meta name="theme-color" content="#000000" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="프론티어 보석 계산기" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='%230d0d10' stroke='%23f5b841' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='800' fill='%23f5b841'%3EGF%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23000000'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='%230d0d10' stroke='%23f5b841' stroke-width='6'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='sans-serif' font-size='68' font-weight='800' fill='%23f5b841'%3EGF%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="프론티어 보석 계산기">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='%230d0d10' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='800' fill='%23fbbf24'%3EGF%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23000000'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='%230d0d10' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='sans-serif' font-size='68' font-weight='800' fill='%23fbbf24'%3EGF%3C/text%3E%3C/svg%3E">
 
   <style>
     /* ============================================================
@@ -21,15 +20,15 @@
     :root {
       --bg: #000000;
       --card: #0d0d10;
-      --sub: #141418;
-      --hover: #1c1c22;
-      --border: #1f1f24;
-      --border-strong: #2e2e36;
-      --text: #f4f4f7;
+      --sub: #131318;
+      --hover: #1b1b22;
+      --border: #1e1e24;
+      --border-strong: #2c2c36;
+      --text: #f4f4f6;
       --muted: #8b8b99;
-      --gold: #f5b841;
-      --gold-soft: rgba(245, 184, 65, 0.13);
-      --gold-border: rgba(245, 184, 65, 0.4);
+      --gold: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(251, 191, 36, 0.42);
       --cyan: #38bdf8;
       --cyan-soft: rgba(56, 189, 248, 0.13);
       --cyan-border: rgba(56, 189, 248, 0.38);
@@ -44,9 +43,7 @@
       --radius-sm: 8px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -59,55 +56,36 @@
       overflow-x: hidden;
     }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
 
-    /* 슬라이더 */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 6px;
-      background: #1f1f26;
+      background: #202028;
       border-radius: 999px;
       outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: var(--gold);
       border: 2px solid #000000;
       cursor: pointer;
     }
     input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: var(--gold);
       border: 2px solid #000000;
@@ -116,20 +94,20 @@
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #000000; }
-    ::-webkit-scrollbar-thumb { background: #26262e; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #262630; border-radius: 999px; }
 
     /* ============================================================
-       2. 컨테이너, 헤더 및 모바일 상단 고정 미니 요약 바
+       2. 레이아웃, 헤더 및 모바일 상단 고정 요약 바
        ============================================================ */
     .container {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 14px;
     }
 
     .header {
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.96);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top, 0px);
     }
@@ -177,14 +155,15 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* 모바일 상단 고정 미니 요약 바 */
     .mobile-sticky-bar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 45;
       background: rgba(8, 8, 10, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -196,30 +175,13 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       text-align: center;
     }
 
-    .sticky-item {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      min-width: 0;
-    }
-
-    .sticky-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .sticky-val {
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .sticky-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .sticky-label { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .sticky-val { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* 공통 버튼 */
     .btn {
@@ -227,7 +189,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 9px 13px;
+      padding: 8px 12px;
       min-height: 36px;
       border-radius: 10px;
       font-size: 12px;
@@ -242,42 +204,25 @@
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .btn-gold {
-      background: var(--gold-soft);
-      border-color: var(--gold-border);
-      color: var(--gold);
-    }
-    .btn-gold:hover { background: rgba(245, 184, 65, 0.22); color: #ffffff; }
+    .btn-gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+    .btn-gold:hover { background: rgba(245, 158, 11, 0.24); color: #ffffff; }
 
-    .btn-cyan {
-      background: var(--cyan-soft);
-      border-color: var(--cyan-border);
-      color: var(--cyan);
-    }
-    .btn-cyan:hover { background: rgba(56, 189, 248, 0.22); color: #ffffff; }
+    .btn-cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan); }
+    .btn-cyan:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; }
 
-    .btn-emerald {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-    .btn-emerald:hover { background: rgba(52, 211, 153, 0.22); color: #ffffff; }
+    .btn-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .btn-emerald:hover { background: rgba(52, 211, 153, 0.24); color: #ffffff; }
 
-    .btn-rose {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: var(--rose);
-    }
-    .btn-rose:hover { background: rgba(251, 113, 133, 0.22); color: #ffffff; }
+    .btn-rose { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose); }
+    .btn-rose:hover { background: rgba(251, 113, 133, 0.24); color: #ffffff; }
 
     .main {
-      padding: 16px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+      padding: 16px 0 calc(44px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* 카드 공통 */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -294,93 +239,115 @@
       margin-bottom: 12px;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-    }
-
-    .card-desc {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .card-title { margin: 0; font-size: 15px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; }
+    .card-desc { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
 
     /* ============================================================
-       3. 로아 등급별 컬러 텍스트 배지 (아이콘 없음)
+       3. 보석 슬롯 프레임 (실제 이미지 & 미니멀 글로시 폴백 배지)
        ============================================================ */
-    .gem-pills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .gem-pill {
+    .gem-slot {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #17171f 0%, #09090d 100%);
+      border: 1px solid #2a2a35;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .gem-pill-cnt {
+    .gem-slot-sm { width: 32px; height: 32px; border-radius: 8px; }
+    .gem-slot-md { width: 44px; height: 44px; border-radius: 10px; }
+    .gem-slot-lg { width: 56px; height: 56px; border-radius: 12px; }
+
+    .gem-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* 실제 이미지 없을 때 표시되는 미니멀 다크 글로시 배지 */
+    .gem-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      opacity: 0.95;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      user-select: none;
     }
+    .gem-slot-sm .gem-fallback { font-size: 10px; }
+    .gem-slot-md .gem-fallback { font-size: 12px; }
+    .gem-slot-lg .gem-fallback { font-size: 14px; }
 
-    /* 1~2광휘: 고급(초록) */
-    .tier-uncommon {
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.42);
+    /* 로아 등급별 액센트 테두리 & 텍스트 컬러 */
+    /* Lv.1-2 고급 (초록) */
+    .grade-uncommon {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: linear-gradient(145deg, rgba(22, 101, 52, 0.28) 0%, #090d0a 100%);
       color: #86efac;
     }
-    /* 3~4광휘: 희귀(파랑) */
-    .tier-rare {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+    .text-grade-uncommon { color: #86efac; }
+
+    /* Lv.3-4 희귀 (파랑) */
+    .grade-rare {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: linear-gradient(145deg, rgba(12, 74, 110, 0.34) 0%, #080b10 100%);
       color: #7dd3fc;
     }
-    /* 5~6광휘: 영웅(보라) */
-    .tier-epic {
-      background: rgba(192, 132, 252, 0.15);
-      border: 1px solid rgba(192, 132, 252, 0.45);
+    .text-grade-rare { color: #7dd3fc; }
+
+    /* Lv.5-6 영웅 (보라) */
+    .grade-epic {
+      border-color: rgba(192, 132, 252, 0.5);
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.34) 0%, #0d0812 100%);
       color: #d8b4fe;
     }
-    /* 7~8광휘: 전설(주황) */
-    .tier-legendary {
-      background: rgba(251, 146, 60, 0.16);
-      border: 1px solid rgba(251, 146, 60, 0.48);
+    .text-grade-epic { color: #d8b4fe; }
+
+    /* Lv.7-8 전설 (주황/골드) */
+    .grade-legendary {
+      border-color: rgba(251, 146, 60, 0.58);
+      background: linear-gradient(145deg, rgba(154, 52, 18, 0.36) 0%, #120b06 100%);
       color: #fdba74;
     }
-    /* 9~10광휘: 유물(주홍/코랄) */
-    .tier-relic {
-      background: rgba(249, 115, 22, 0.16);
-      border: 1px solid rgba(251, 113, 133, 0.55);
-      color: #ff8b7b;
+    .text-grade-legendary { color: #fdba74; }
+
+    /* Lv.9-10 유물 (주홍/크림슨) */
+    .grade-relic {
+      border-color: rgba(249, 115, 22, 0.68);
+      background: linear-gradient(145deg, rgba(159, 18, 57, 0.36) 0%, #140808 100%);
+      color: #fb7185;
     }
-    /* 11~12성휘: 시안-골드 그라데이션 테두리 */
-    .tier-seonghwi {
-      background:
-        linear-gradient(#121318, #121318) padding-box,
-        linear-gradient(135deg, #38bdf8 0%, #f5b841 100%) border-box;
-      border: 1.5px solid transparent;
+    .text-grade-relic { color: #fda4af; }
+
+    /* Lv.11-12 성휘 (골드-프리즘) */
+    .grade-ancient {
+      border-color: #fbbf24;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.34) 0%, rgba(56, 189, 248, 0.16) 55%, #120e06 100%);
       color: #fde68a;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
+    .text-grade-ancient { color: #fde68a; }
+
+    .gem-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      vertical-align: middle;
+    }
+    .gem-name-text { font-weight: 800; font-size: 13px; }
 
     /* ============================================================
-       4. 3대 요약 카드
+       4. 3대 KPI 요약 카드
        ============================================================ */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
     .kpi-card {
       background: var(--card);
@@ -393,177 +360,97 @@
       gap: 12px;
     }
 
-    .kpi-top {
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--sub); border: 1px solid var(--border); color: var(--muted); }
+
+    .kpi-value-row { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
+    .kpi-value { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .kpi-unit { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stage-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--sub); border: 1px solid var(--border-strong); color: var(--text); }
+    .stage-chip strong { color: var(--gold); }
+
+    .kpi-divider { border-top: 1px solid var(--border); padding-top: 10px; }
+    .kpi-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi-sub-label { font-size: 11px; color: var(--muted); }
+    .kpi-sub-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+    /* 수익 계산 기준 세그먼트 토글 */
+    .mode-switch {
+      display: inline-flex;
+      background: #000000;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.14s ease;
+    }
+    .mode-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* 1레벨 환산 모드 전용 -5/+5 조절 바 */
+    .lv1-stepper-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #000000;
+      border: 1px solid var(--border-strong);
+      margin-top: 8px;
     }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+    .lv1-step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-
-    .kpi-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--sub);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .kpi-value-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .kpi-value {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-unit {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .stage-chip {
-      font-size: 11px;
-      font-weight: 700;
+    .lv1-step-btn {
       padding: 3px 8px;
       border-radius: 6px;
       background: var(--sub);
       border: 1px solid var(--border-strong);
-      color: var(--text);
-    }
-    .stage-chip strong { color: var(--gold); }
-
-    .kpi-divider {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    .gold-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--sub);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 3px;
-    }
-
-    .gold-step-btn {
-      width: 32px;
-      height: 28px;
-      border-radius: 7px;
-      background: #000000;
-      color: var(--text);
       font-size: 11px;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--text);
     }
-    .gold-step-btn:hover { background: var(--hover); color: var(--gold); }
-
-    .gold-input-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .gold-input {
-      width: 58px;
-      height: 28px;
+    .lv1-step-btn:hover { background: var(--hover); color: var(--gold); }
+    .lv1-price-num {
+      width: 56px;
+      text-align: center;
       background: transparent;
       border: none;
-      outline: none;
-      text-align: right;
-      padding-right: 14px;
-      font-size: 13px;
-      font-weight: 800;
       color: var(--gold);
-    }
-
-    .gold-unit-suffix {
-      position: absolute;
-      right: 2px;
-      font-size: 10px;
-      font-weight: 700;
-      color: rgba(245, 184, 65, 0.75);
-      pointer-events: none;
-    }
-
-    .kpi-sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .kpi-sub-label {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .kpi-sub-val {
       font-size: 13px;
       font-weight: 800;
-      margin-top: 2px;
+      outline: none;
     }
 
     /* ============================================================
-       5. 메인 레이아웃 (모바일 1단 -> PC 960px 이상 2단)
+       5. 메인 2단 그리드 및 좌측 입력 패널
        ============================================================ */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
+    .main-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .right-col { display: flex; flex-direction: column; gap: 16px; }
 
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* 좌측 입력 패널 */
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 
     .toggle-label {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 7px 11px;
       min-height: 36px;
       border-radius: 10px;
@@ -578,11 +465,7 @@
     .toggle-label:hover { background: var(--hover); color: var(--text); }
     .toggle-label input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0; }
 
-    .stage-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .stage-list { display: flex; flex-direction: column; gap: 8px; }
 
     .stage-row {
       display: flex;
@@ -595,63 +478,18 @@
       border: 1px solid var(--border);
       transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .stage-row.active {
-      border-color: var(--gold-border);
-      background: #171510;
-    }
+    .stage-row.active { border-color: var(--gold-border); background: #16130c; }
 
-    .stage-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-      flex: 1;
-    }
+    .stage-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .stage-title-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .stage-name { font-size: 14px; font-weight: 800; color: #ffffff; }
 
-    .stage-title-line {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .badge-eff { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; }
+    .badge-eff-green { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald); }
+    .badge-eff-fire { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fbbf24; }
 
-    .stage-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .badge-eff {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
-    .badge-eff-green {
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald);
-    }
-    .badge-eff-fire {
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(251, 146, 60, 0.55);
-      color: #fbbf24;
-    }
-
-    .stage-reward-line {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--muted);
-      flex-wrap: wrap;
-    }
-
-    .reward-val {
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
+    .stage-reward-line { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .reward-val { font-weight: 700; color: var(--cyan); }
     .reward-input {
       width: 56px;
       padding: 3px 6px;
@@ -665,22 +503,12 @@
       outline: none;
     }
 
-    .delta-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #6b7280;
-    }
+    .delta-tag { font-size: 11px; font-weight: 700; color: #6b7280; }
     .delta-tag.highlight { color: var(--emerald); }
     .delta-tag.fire { color: #fbbf24; }
 
-    .stage-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .stage-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    /* 모바일 터치 친화 스테퍼 (38px x 38px) */
     .char-stepper {
       display: inline-flex;
       align-items: center;
@@ -716,87 +544,49 @@
       outline: none;
     }
 
-    .stage-subtotal {
-      min-width: 56px;
-      text-align: right;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .stage-subtotal { min-width: 56px; text-align: right; font-size: 12px; font-weight: 700; color: var(--muted); }
     .stage-row.active .stage-subtotal { color: var(--gold); }
 
-    .expand-btn {
-      width: 100%;
-      margin-top: 10px;
-      min-height: 40px;
-      border-radius: 10px;
-      background: var(--sub);
-      border: 1px solid var(--border-strong);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
+    /* ============================================================
+       6. 주간 보석 자동 합성 결과 (인벤토리 카드 그리드)
+       ============================================================ */
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .inv-card {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--sub);
+      border: 1px solid var(--border);
     }
-    .expand-btn:hover { background: var(--hover); color: #ffffff; }
+
+    .inv-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .inv-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inv-qty { font-size: 16px; font-weight: 800; color: var(--gold); line-height: 1.2; }
+    .inv-price { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
 
     /* ============================================================
-       6. 우측/하단 4개 분석 모듈
+       7. 테이블, 시뮬레이터 및 실시간 시세표
        ============================================================ */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th {
-      text-align: right;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 6px 10px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: right; font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th:first-child { text-align: left; padding-left: 0; }
     th:last-child { padding-right: 0; }
-
-    td {
-      text-align: right;
-      padding: 10px 6px;
-      border-bottom: 1px solid rgba(31, 31, 36, 0.8);
-      white-space: nowrap;
-    }
+    td { text-align: right; padding: 9px 6px; border-bottom: 1px solid rgba(30, 30, 36, 0.85); white-space: nowrap; vertical-align: middle; }
     td:first-child { text-align: left; padding-left: 0; }
     td:last-child { padding-right: 0; }
     tr:last-child td { border-bottom: none; }
 
-    .sub-box {
-      background: var(--sub);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .week-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .week-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold-border);
-      color: var(--gold);
-    }
+    .sub-box { background: var(--sub); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
+    .week-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .week-btn.active { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
 
     .acc-header-grid {
       display: grid;
@@ -807,19 +597,8 @@
       margin-bottom: 12px;
     }
 
-    .sim-controls-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .sim-controls-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .field-label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
 
     .select-input, .num-input {
       width: 100%;
@@ -835,19 +614,8 @@
     }
     .select-input:focus, .num-input:focus { border-color: var(--gold); }
 
-    .sim-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .sim-kpi-box {
-      background: var(--sub);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-    }
+    .sim-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .sim-kpi-box { background: var(--sub); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
 
     .sim-warning {
       margin-top: 10px;
@@ -860,31 +628,161 @@
       font-weight: 700;
     }
 
-    .price-grid {
+    .market-price-input {
+      width: 104px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #000000;
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+    }
+    .market-price-input:focus { border-color: var(--gold); }
+
+    .diff-plus { color: var(--emerald); font-weight: 700; font-size: 12px; }
+    .diff-minus { color: var(--rose); font-weight: 700; font-size: 12px; }
+    .diff-zero { color: var(--muted); font-size: 12px; }
+
+    /* ============================================================
+       8. 보석 이미지 추출 & 내장 모달
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #070709;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .extract-layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .canvas-stage {
+      background: #050507;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 460px;
+      overflow: auto;
+    }
+
+    .canvas-stage canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .slider-group { display: flex; flex-direction: column; gap: 11px; }
+    .slider-row { display: flex; flex-direction: column; gap: 5px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slider-head strong { color: var(--gold); }
+
+    .extracted-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .price-card {
-      background: var(--sub);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
+    .extracted-item {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 6px;
-    }
-
-    .price-req {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: #070709;
+      border: 1px solid var(--border);
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 700;
     }
 
-    .price-gold {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold);
+    .slot-replace-btn {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--sub);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .slot-replace-btn:hover { background: var(--hover); color: #ffffff; }
+
+    .modal-footer-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .modal-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* 토스트 */
@@ -893,10 +791,10 @@
       left: 50%;
       bottom: calc(20px + env(safe-area-inset-bottom, 0px));
       transform: translate(-50%, 14px);
-      z-index: 80;
+      z-index: 120;
       padding: 10px 16px;
       border-radius: 12px;
-      background: #141418;
+      background: #141419;
       border: 1px solid var(--gold-border);
       color: var(--gold);
       font-size: 12px;
@@ -907,10 +805,7 @@
       white-space: nowrap;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     .empty-msg { font-size: 12px; color: var(--muted); }
     .text-gold { color: var(--gold); }
@@ -920,12 +815,14 @@
     .hidden { display: none !important; }
 
     /* ============================================================
-       7. 태블릿 / PC 반응형 (960px 이상 2단 한눈에 보기)
+       9. 반응형 (태블릿 / PC)
        ============================================================ */
     @media (min-width: 640px) {
+      .inv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sim-controls-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sim-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .extracted-preview-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .extract-layout { grid-template-columns: 1fr 1fr; }
     }
 
     @media (min-width: 960px) {
@@ -946,9 +843,10 @@
           <h1 class="brand-title">가디언 프론티어 보석 계산기</h1>
           <span class="badge-part2">로스트아크 2부</span>
         </div>
-        <p class="brand-sub">광휘(1~10) · 성휘(11~12) 주간 수급 및 목표 소요 기간 계산</p>
+        <p class="brand-sub">광휘(1~10) · 성휘(11~12) 주간 수급, 실제 시세표 가치 &amp; 목표 소요 기간</p>
       </div>
       <div class="header-actions">
+        <button id="btnOpenExtract" type="button" class="btn btn-emerald">보석 이미지 추출</button>
         <button id="btnCopySummary" type="button" class="btn btn-gold">결과 복사</button>
         <button id="btnCopyLink" type="button" class="btn btn-cyan">링크 복사</button>
       </div>
@@ -967,7 +865,7 @@
         <span id="stickyGems" class="sticky-val tabular-nums text-cyan">0개</span>
       </div>
       <div class="sticky-item">
-        <span class="sticky-label">주간 예상 골드</span>
+        <span class="sticky-label">주간 예상 수익</span>
         <span id="stickyGold" class="sticky-val tabular-nums text-gold">0 G</span>
       </div>
     </div>
@@ -975,14 +873,14 @@
 
   <main class="container main">
 
-    <!-- 2. 3대 요약 카드 -->
+    <!-- 2. 상단 3대 KPI 카드 -->
     <section class="kpi-grid">
       <!-- 카드 1: 총 캐릭터 수 -->
       <div class="kpi-card">
         <div>
           <div class="kpi-top">
             <span class="kpi-label">총 캐릭터 수</span>
-            <span class="kpi-tag">입력된 단계</span>
+            <span class="kpi-tag">활성 단계</span>
           </div>
           <div class="kpi-value-row">
             <span id="kpiTotalChars" class="kpi-value tabular-nums">0</span>
@@ -992,41 +890,53 @@
         <div id="kpiActiveChips" class="chip-list"></div>
       </div>
 
-      <!-- 카드 2: 주간 총 수급량 + 자동 합성 텍스트 배지 -->
+      <!-- 카드 2: 주간 1레벨 보석 수급량 -->
       <div class="kpi-card">
         <div>
           <div class="kpi-top">
-            <span class="kpi-label">주간 총 수급량</span>
-            <span class="kpi-tag text-cyan">1레벨 광휘 기준</span>
+            <span class="kpi-label">주간 1레벨 보석 수급량</span>
+            <span class="kpi-tag text-cyan">광휘 1레벨 환산</span>
           </div>
           <div class="kpi-value-row">
             <span id="kpiWeeklyGems" class="kpi-value tabular-nums text-cyan">0</span>
             <span class="kpi-unit">개 / 주</span>
           </div>
         </div>
-        <div class="kpi-divider">
-          <div class="kpi-sub-label" style="margin-bottom:7px;">주간 자동 합성 결과</div>
-          <div id="kpiWeeklyPills" class="gem-pills-wrap"></div>
+        <div class="kpi-divider kpi-sub-grid">
+          <div>
+            <div class="kpi-sub-label">월간 누적 (4주)</div>
+            <div id="kpiMonthlyGems" class="kpi-sub-val tabular-nums">0개</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="kpi-sub-label">연간 누적 (52주)</div>
+            <div id="kpiYearlyGems" class="kpi-sub-val tabular-nums text-cyan">0개</div>
+          </div>
         </div>
       </div>
 
-      <!-- 카드 3: 주간 예상 골드 수익 + 시세 조절기 -->
+      <!-- 카드 3: 주간 예상 골드 수익 + 수익 기준 토글 -->
       <div class="kpi-card">
         <div>
           <div class="kpi-top">
             <span class="kpi-label">주간 예상 골드 수익</span>
-            <div class="gold-stepper">
-              <button type="button" class="gold-step-btn" data-gold-delta="-5">-5</button>
-              <div class="gold-input-wrap">
-                <input id="lv1GoldInput" type="number" min="0" step="1" value="110" aria-label="1레벨 보석 시세" class="gold-input tabular-nums" />
-                <span class="gold-unit-suffix">G</span>
-              </div>
-              <button type="button" class="gold-step-btn" data-gold-delta="5">+5</button>
+            <div class="mode-switch" role="group" aria-label="수익 계산 기준">
+              <button id="btnModeMarket" type="button" class="mode-btn active">실제 시세표</button>
+              <button id="btnModeLv1" type="button" class="mode-btn">1레벨 환산</button>
             </div>
           </div>
           <div class="kpi-value-row">
             <span id="kpiWeeklyGold" class="kpi-value tabular-nums text-gold">0</span>
             <span class="kpi-unit">G / 주</span>
+          </div>
+          <!-- 1레벨 환산 모드일 때만 표시되는 -5/+5 조절 바 -->
+          <div id="lv1StepperBar" class="lv1-stepper-bar hidden">
+            <span class="kpi-sub-label" style="font-weight:700;">1레벨 시세</span>
+            <div class="lv1-step-group">
+              <button id="btnLv1Minus5" type="button" class="lv1-step-btn">-5</button>
+              <input id="inputLv1Quick" type="number" min="0" value="106" class="lv1-price-num tabular-nums" aria-label="1레벨 보석 시세">
+              <span class="kpi-sub-label">G</span>
+              <button id="btnLv1Plus5" type="button" class="lv1-step-btn">+5</button>
+            </div>
           </div>
         </div>
         <div class="kpi-divider kpi-sub-grid">
@@ -1045,7 +955,7 @@
     <!-- 3. 메인 2단 그리드 -->
     <div class="main-grid">
 
-      <!-- 좌측: 캐릭터 수 입력 패널 -->
+      <!-- 좌측: 단계별 캐릭터 수 입력 패널 -->
       <section class="card">
         <div class="card-header">
           <div>
@@ -1055,41 +965,53 @@
           <span id="inputCharsBadge" class="kpi-tag text-gold tabular-nums">총 0캐릭</span>
         </div>
 
-        <!-- 퀵 프리셋 -->
+        <!-- 빠른 프리셋 -->
         <div class="preset-row">
-          <button id="btnPresetZero" type="button" class="btn btn-rose">초기화(0)</button>
+          <button id="btnPresetZero" type="button" class="btn btn-rose">초기화 (0)</button>
           <button id="btnPreset6" type="button" class="btn">6캐릭 예시</button>
           <button id="btnPreset18" type="button" class="btn btn-gold">18캐릭 예시</button>
         </div>
 
-        <!-- 정렬 & 보상 수정 토글 -->
+        <!-- 필터, 정렬 & 보상 수량 수정 토글 -->
         <div class="toolbar-row">
-          <button id="btnToggleSort" type="button" class="btn">
-            <span id="sortLabel">정렬: 15→5단계</span>
-          </button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button id="btnToggleFilter" type="button" class="btn">
+              <span id="filterLabel">표시: 5~15만</span>
+            </button>
+            <button id="btnToggleSort" type="button" class="btn">
+              <span id="sortLabel">정렬: 15→1</span>
+            </button>
+          </div>
           <label class="toggle-label">
-            <input id="chkEditRewards" type="checkbox" />
-            <span>보상 수정</span>
+            <input id="chkEditRewards" type="checkbox">
+            <span>보상 수량 수정</span>
           </label>
         </div>
 
         <!-- 단계별 행 목록 -->
         <div id="stageListContainer" class="stage-list"></div>
-
-        <!-- 1~4단계 접기/펼치기 -->
-        <button id="btnToggleLowStages" type="button" class="expand-btn">
-          <span id="toggleLowStagesText">1~4단계 펼치기 ▼</span>
-        </button>
       </section>
 
-      <!-- 우측/하단: 4개 핵심 계산 모듈 -->
+      <!-- 우측: 분석 대시보드 -->
       <div class="right-col">
 
-        <!-- ① 목표 보석별 소요 기간표 -->
+        <!-- ① 주간 보석 자동 합성 결과 -->
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">목표 보석별 소요 기간</h2>
+              <h2 class="card-title">주간 보석 자동 합성 결과</h2>
+              <p class="card-desc">매주 수급되는 1레벨 보석을 최상위 단계까지 자동 합성한 결과입니다.</p>
+            </div>
+            <span id="weeklySynthTotalGold" class="kpi-tag text-gold tabular-nums">합산 0 G</span>
+          </div>
+          <div id="weeklyInvGrid" class="inv-grid"></div>
+        </section>
+
+        <!-- ② 목표 보석 완성 소요 기간표 (Lv.8~12) -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">목표 보석 완성 소요 기간</h2>
               <p class="card-desc">광휘(3→1) · 11성휘(10광휘×3) · 12성휘(11성휘×2) 기준</p>
             </div>
           </div>
@@ -1098,10 +1020,11 @@
               <thead>
                 <tr>
                   <th>목표 보석</th>
+                  <th>필요 1레벨</th>
                   <th>이론 주차</th>
                   <th>실전 완성</th>
                   <th>잉여 1레벨</th>
-                  <th>골드 가치</th>
+                  <th>시세 가치</th>
                 </tr>
               </thead>
               <tbody id="targetGemTableBody"></tbody>
@@ -1109,29 +1032,28 @@
           </div>
         </section>
 
-        <!-- ② 기간별 누적 시뮬레이터 -->
+        <!-- ③ 기간별 누적 시뮬레이터 -->
         <section class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">기간별 누적 시뮬레이터</h2>
-              <p class="card-desc">1~52주 누적 1레벨 보석과 자동 합성 결과를 확인합니다.</p>
+              <p class="card-desc">1~104주 누적 1레벨 보석과 자동 합성 결과, 총 골드 가치를 확인합니다.</p>
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
-              <input id="customWeeksInput" type="number" min="1" max="52" value="12" class="num-input tabular-nums" style="width:60px;text-align:center;color:var(--gold);" />
+              <input id="customWeeksInput" type="number" min="1" max="104" value="12" class="num-input tabular-nums" style="width:64px;text-align:center;color:var(--gold);">
               <span class="text-muted" style="font-size:12px;font-weight:700;">주</span>
             </div>
           </div>
 
           <div class="week-presets">
             <button type="button" class="btn week-btn" data-weeks="4">4주</button>
-            <button type="button" class="btn week-btn" data-weeks="8">8주</button>
             <button type="button" class="btn week-btn" data-weeks="12">12주</button>
             <button type="button" class="btn week-btn" data-weeks="26">26주</button>
             <button type="button" class="btn week-btn" data-weeks="52">52주</button>
           </div>
 
           <div style="margin-bottom:14px;">
-            <input id="customWeeksSlider" type="range" min="1" max="52" value="12" />
+            <input id="customWeeksSlider" type="range" min="1" max="104" value="12">
           </div>
 
           <div class="sub-box">
@@ -1146,26 +1068,26 @@
               </div>
             </div>
             <div class="kpi-sub-label" style="margin-bottom:8px;">누적 자동 합성 결과</div>
-            <div id="accPillsWrap" class="gem-pills-wrap"></div>
+            <div id="accInvGrid" class="inv-grid"></div>
           </div>
         </section>
 
-        <!-- ③ 단계 승급 시뮬레이터 -->
+        <!-- ④ 단계 승급 시뮬레이터 -->
         <section class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">단계 승급 시뮬레이터</h2>
-              <p class="card-desc">승급 시 주간 추가 보석·골드 및 9광휘~11성휘 단축 주차를 비교합니다.</p>
+              <p class="card-desc">캐릭터 단계 승급 시 주간 증가량과 10광휘 · 11성휘 단축 주차를 비교합니다.</p>
             </div>
-            <button id="btnApplyUpgrade" type="button" class="btn btn-emerald">현재 세팅에 바로 적용</button>
+            <button id="btnApplyUpgrade" type="button" class="btn btn-emerald">현재 원정대에 반영</button>
           </div>
 
           <div class="preset-row">
+            <button type="button" class="btn sim-preset-btn" data-from="3" data-to="4">3→4단</button>
+            <button type="button" class="btn sim-preset-btn" data-from="4" data-to="5">4→5단</button>
             <button type="button" class="btn sim-preset-btn" data-from="5" data-to="6">5→6단</button>
-            <button type="button" class="btn sim-preset-btn" data-from="5" data-to="7">5→7단</button>
             <button type="button" class="btn sim-preset-btn" data-from="7" data-to="9">7→9단</button>
-            <button type="button" class="btn sim-preset-btn" data-from="9" data-to="11">9→11단</button>
-            <button type="button" class="btn sim-preset-btn" data-from="11" data-to="15">11→15단</button>
+            <button type="button" class="btn sim-preset-btn" data-from="14" data-to="15">14→15단</button>
           </div>
 
           <div class="sub-box sim-controls-grid">
@@ -1183,8 +1105,8 @@
                 <span id="simCountLabel" class="tabular-nums text-gold" style="font-size:11px;font-weight:800;">0 / 0</span>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
-                <input id="simCharSlider" type="range" min="0" max="0" value="0" />
-                <input id="simCharInput" type="number" min="0" max="36" value="0" class="num-input tabular-nums" style="width:52px;text-align:center;" />
+                <input id="simCharSlider" type="range" min="0" max="0" value="0">
+                <input id="simCharInput" type="number" min="0" max="36" value="0" class="num-input tabular-nums" style="width:52px;text-align:center;">
               </div>
             </div>
           </div>
@@ -1225,20 +1147,115 @@
           </div>
         </section>
 
-        <!-- ④ 레벨별 이론 시세표 -->
+        <!-- ⑤ 실시간 거래소 시세표 & 합성 가성비 -->
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">레벨별 이론 시세표 (7광휘~12성휘)</h2>
-              <p class="card-desc">1레벨 보석 시세 <strong id="priceRefRate" class="tabular-nums text-gold">110G</strong> 기준 자동 환산</p>
+              <h2 class="card-title">실시간 거래소 시세표 &amp; 합성 가성비</h2>
+              <p class="card-desc">각 레벨 시세를 직접 수정할 수 있으며, 직전 레벨 합성 원가 대비 차액을 표시합니다.</p>
             </div>
+            <button id="btnResetMarket" type="button" class="btn">기본 시세 복원</button>
           </div>
-          <div id="gemPriceGrid" class="price-grid"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>보석</th>
+                  <th>현재 시세 (G)</th>
+                  <th>직전 합성 원가</th>
+                  <th>합성 차액 (이득/손해)</th>
+                </tr>
+              </thead>
+              <tbody id="marketTableBody"></tbody>
+            </table>
+          </div>
         </section>
 
       </div>
     </div>
   </main>
+
+  <!-- 보석 이미지 추출 & 내장 모달 -->
+  <div id="extractModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="extractModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="extractModalTitle" class="card-title">보석 이미지 추출 &amp; 내장 (index.html 생성)</h2>
+          <p class="card-desc">모바일 시세표 스크린샷을 올리면 12개 보석을 자동 추출합니다. 추출 후 <strong>실제 보석 내장 index.html</strong>을 다운로드해 배포하세요.</p>
+        </div>
+        <button id="btnCloseExtract" type="button" class="btn">닫기</button>
+      </div>
+
+      <!-- 드래그 앤 드롭 & 파일 선택 영역 -->
+      <div id="dropzone" class="dropzone">
+        <div style="font-size:12px;color:var(--muted);">
+          <strong style="color:#fff;">시세표 스크린샷</strong>을 여기에 끌어다 놓거나 파일을 선택하세요.
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <label class="btn btn-gold" style="cursor:pointer;">
+            <span>스크린샷 선택</span>
+            <input id="screenshotFileInput" type="file" accept="image/*" style="display:none;">
+          </label>
+          <button id="btnResetCropSliders" type="button" class="btn">좌표 기본값</button>
+        </div>
+      </div>
+
+      <!-- 오버레이 캔버스 + 5종 정밀 슬라이더 -->
+      <div class="extract-layout">
+        <div>
+          <div class="field-label">원본 위 12개 크롭 가이드 (상단 Lv.12~7 / 하단 Lv.6~1)</div>
+          <div class="canvas-stage">
+            <canvas id="cropOverlayCanvas" width="320" height="240"></canvas>
+          </div>
+        </div>
+
+        <div class="sub-box slider-group">
+          <div class="slider-row">
+            <div class="slider-head"><span>X 위치 (%)</span><strong id="valCropX" class="tabular-nums">11.2%</strong></div>
+            <input id="slCropX" type="range" min="0" max="40" step="0.1" value="11.2">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>아이콘 크기 (너비 %)</span><strong id="valCropSize" class="tabular-nums">10.6%</strong></div>
+            <input id="slCropSize" type="range" min="4" max="25" step="0.1" value="10.6">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>상단(12~7렙) 시작 Y (%)</span><strong id="valTopY" class="tabular-nums">10.1%</strong></div>
+            <input id="slTopY" type="range" min="0" max="35" step="0.1" value="10.1">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>하단(6~1렙) 시작 Y (%)</span><strong id="valBotY" class="tabular-nums">52.3%</strong></div>
+            <input id="slBotY" type="range" min="35" max="75" step="0.1" value="52.3">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>줄 간격 (높이 %)</span><strong id="valStepY" class="tabular-nums">6.90%</strong></div>
+            <input id="slStepY" type="range" min="3" max="12" step="0.05" value="6.9">
+          </div>
+        </div>
+      </div>
+
+      <!-- 12개 크롭 미리보기 + 슬롯별 개별 교체 -->
+      <div>
+        <div class="field-label">추출된 12개 보석 미리보기 (96×96 · 각 슬롯 개별 교체 가능)</div>
+        <div id="extractedPreviewGrid" class="extracted-preview-grid"></div>
+      </div>
+
+      <!-- 하단 액션 영역 -->
+      <div class="modal-footer-box">
+        <label class="toggle-label" style="width:fit-content;">
+          <input id="chkHideExtractOnExport" type="checkbox">
+          <span>공유용 완성본 (상단 추출 버튼 숨김)</span>
+        </label>
+
+        <div class="modal-action-row">
+          <button id="btnResetIcons" type="button" class="btn btn-rose">이미지 초기화</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="btnApplyExtracted" type="button" class="btn btn-cyan">현재 화면에 적용</button>
+            <button id="btnDownloadEmbedded" type="button" class="btn btn-emerald">실제 보석 내장 index.html 다운로드</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 토스트 알림 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1248,14 +1265,43 @@
       'use strict';
 
       // ============================================================
-      // 1. 확정 데이터 및 상수
+      // 0. 실제 보석 이미지 내장 영역 (다운로드 시 자동 치환됨)
       // ============================================================
-      const STORAGE_KEY = 'gf_gem_calc_clean_v9';
+      /*__EMBEDDED_GEMS_START__*/
+      const EMBEDDED_GEMS = {"1":"data:image/webp;base64,UklGRrgDAABXRUJQVlA4WAoAAAAgAAAAXwAAXwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggygEAAHAMAJ0BKmAAYAA+SSSNRaKiIRHMBYAoBISygGPei9uIGlebsbnfw9UvgFh8hZJ6WudWB68L8OFvpCOgDmFnoDaoXD0fnD+RGK9Ek4yIkineTpNS3F3tx/HGfk3WN10Vv8upBqfGhADRKWfnoAD+/wjJD7xfvro8u6M6mG3UK5Q2187WCpC3ILIuU47WOcIZ6ntReMHRlhAI2vpJLCx/R83V2ZBajAsrQV7wS5ukWDfankC1H2Of7fQY48qPwXmUyGUW4DHtFn+LQmj2hkah9mRk8MfUIW9sWwU2Z7wNef23j+aMlzLYkH3TIi2nBnc084VP3q6uPsrC7ryR3ntxY+VL1qaZi/uMK2PiqNTqgM6Entp1w1+O11ZpH8hqm4yzFNPuSYHON+acuQKlU57LXeolK1vJ6FnfztL/ppDXC8fsQCFwDxrX+2kqZSPtQ3ngaSybfjpDUJEjgHc19AWvbJI7tJwESoMcGVFF3HyOR0TYanNU0o1mz9HJcyl/jxsnHVsyi0/GXReFoEqUPNH3JDRjLL1ri5emaMqaj98J7V6zY4Mjcp80/H984k7aF871J0iXrqTvpq1MU9tEYk4JBVhFfx6iOtjxjAAA","2":"data:image/webp;base64,UklGRmoEAABXRUJQVlA4WAoAAAAgAAAAXwAAXwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggfAIAAHAPAJ0BKmAAYAA+SSSNRaKiIRK8BMwoBISygGPoHfFp4J+3o8wGOtegB0ukx8lbGNlwg9ljO8L3Oa9JK6CwX0wJ87z4zWfIoZepBWXbEeSZ1IQpqVWT5FqS4YCu+9Ux2xF9CbZSNIoitEVvIEXo2mjBEK0NU0kFarGfGFrSp4AER4EHoAD+/wjLCR8NEhBJgAQQ506V93PpRcWhc7yCLsGS5CrcQnl2ir+mHVrlovzta7qouzhhDJJ4qYaCuU0rdtpbZgY0Mh1bMdFSQbG4qJmQQDTpjp2HRk/7qoEyy31SKibaw2HuIC/r11r5mTUIdTUdLTnGlN2udgq2CWQ2HxCZ0MDI5nlZvDkyvT04vEFePQXtIKhW0wqvXFwSkqGa3xpKOoUIDBTBhNm90spHUvzCo0TXfe2Q6hiqwODjAHFhfdpFQv+s5CUNCCu5XajQW3dcd4X/vn5ZvDelaCpbH98HKpSR2Z0v8Dvfzw6WM6puK/7RUtOIEIeTcPy38Uxl0jKWK+1gt1IrWmjwv5YiOBa2/Bf/1W8ec6GKD9/NvLEY5qv2u4o9jvhkat1QDftxGPOSTT2yVXGEDQmxeqWLM/1w62l1o9uNQ6s51f+Bov2WBhigd4RbtFzx97HhXPNW1RBbHXyRX8wpo4Mppq/GWKJkZ4kSi+Xj0DFwcot+zIXrR6TDbbfuEUtFGt6okov1EvFOe6rxq0VMiHVkGWiP8y0zEzZL+lFFvrBfLuyEon/ulntI/hqJ1Hkh4SUSI0eGY/m2gE6KTSi+7c3UqTxarGDUKM4hP5NkXTUOY+C/VfQvEJW922rVRenC5s4O1IM+kEUQJ0tWNWOGTXAAAA==","3":"data:image/webp;base64,UklGRgYFAABXRUJQVlA4WAoAAAAgAAAAXwAAXwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggGAMAADASAJ0BKmAAYAA+SSSORSKiIRK9VMwoBISxgGOOmvI3SRt8vMb0MPPb6nLej/JAo9vDYZ6xUzsEnwnhCmXyLRF66NUSKWfHsa+3d8dgXfUZzl6xA2RNj7o0golvknO+O+Q2jwT9bxAd9MURqwfz7R+lsadHmweDpJKMiN3hRHu8Im8mYa3FrOR7OvAMkK6E2mWZ10I2IIRGOgAA/v7hzmafPHk+5vak35bl/4pVP0pDD1B5e6WmG3cKtAY8gUr1+gDJOpwwhgqlTWLqe4pfUu7PcfGKIDbNTRyXKZp7kbUrCmlMO563Qgpk0udu4STWY/hak6HB/X7qoKsySomDkWyd8A/bTZ58SlEYCafktryiogATA+/zbrwnWAGKd9han8PVCJ1jZlenb1Mgh780+fk6r57Xvp35xjwHGItwI4zyXf3qp3BnoiMXNvVmhK2EhQIL6W6pEOyCLkeI2LhtnlGqYRDqnkGrc53UzLcSrRKdjxzkWguR7AdgFIKanragRPlGVTq9cD7igK2eN7AJtRQte8LKaqHqhXB+qahKivkuIipKeDwLY+AmbyLUH13hIFqTE/ZmaABAcgVbzzuVpyAHTZUIIaLyMmn7Lr3tZ08746ToDtTqMADBziTaEWYatcQQIxXtu3I/aTvhh21rkUdHTGOtA5KLwYyLDuY8yVCd9yHy0gI461mWCbIfwr7R8S/GO2j24PVHr0VikkP9UFsa/Pu82DLC1wqRI/v9D9/NWQfI/4oCYPgdpoHuLDCPUJsAzPQQEQ0jSTzZw3SqgIzZMSNuI3hkGAh9LBkFW4igjbJYdibC538P7HmAA1wKKZGHDTSe4d7qHWxVVRRgpUX516TFJa9s2TegzPMFoZZ2ihppxqPy5RP8vjVo4fRZpOOInL8g0n1ef+v0LJxWnQ667oYKAcKyCbZzTkjYvD7tvFFYPd3IhhFHrYNsrNNHyxpuavcKbASeYDjZim8n3vOYw6ebobFQL1uASxlCQiTPVl4ahhQVF2iHPleq1kR8zokWim3KxM9+1MZ0Z+5afJM110o/KuQAAA==","4":"data:image/webp;base64,UklGRsgFAABXRUJQVlA4WAoAAAAgAAAAXwAAXwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg2gMAAHAUAJ0BKmAAYAA+SSCNRSKiIROd/UgoBISxgGSgM9fd4sNPC928Pme6Hm858+v7RE+747/ax/ZGD7wk6wmQ1yKjAoz7kOqcdQN5bOgrZWXchyLdbYg7Rf9EREUv1mAvfcUNNy+G9QUXo+ePOkSheWaEGvQTYgGaNuJb2fK90VyzK1paU6oqyKokncap8CvYCj8PKKiSVQHqw23X9bEj/10ay4mz+j7nAdJ6PgAA/v8Iy32qBcNylD9WYrtyDfOB1Y4sOnsgBrBC3X91ACqIZVgzwjI2l96Pk/TopdW9T0qKBuLG+dy7a5B/y/Fw2uSTTJjoMAsfUAQ9ipo/yLyw5bql/iIok99QZJXSOJfgO3WxLc2Xsh9CN8/PX3m5koQLvD3zKHb88S6o95zxqzttLkrKZ9HU9pF/XS22vgiIT2+nZghRD9BavAuqszXocyuxYXAlC7YMO0OFzTFTrLI6cooqLp6K+fCPEKfMimzgpmsnTybCNP8taKpB+tCm0XoRGav3TNyUu3KdLQImgRJPE3uXe6lRUDIN4bYhCpCsJWceRG9FhUyLB0OGvm5CpRpOKe8aISdhSYJ5Spi8xtZ/kKMN3ubb9Oot7qd0godtTnpkigG5cVGlZRixnAV1AYboJpYczhLQX0Jt9aIbDILKreb4erAtM8lRB0V1czkoZDJMG4/ubL+dc9AxUdfom+lZrcnX7ONKJ8IA+knJVTpd4R8sIFsoc7lTGYYJdbpgS24hj8967RoHLkzbf9f+P/yw+RwX3XqO/cUwa0pbuzKejoMAeuac3FnDx6LigDmc9JTl8p38NJ8ikRu2xXyU39GtzzW034fqKTSZ/ghYpSVYqekak1YAVl/3XvP3GBZ8UGGb03WS5oKQeNLXpv5h0KPZMaRwMADIg8ZrEnNDYXwKHylAXrkyf1EPaSigELUkMqPKNzodNT3lKOZA2bjh3AJ8eXfDzK4wlfYYV+AGi9Y5+EDInHM2s11TPL0jm0HCLUHcha+B77V9RpTDbnNUjqgdGEYvbxIE86RCBH1gZrvRBt5eL334rrwKqw+UsaBDohEAD5frzWFUpnOosU6xREBPR/HyFSM8meIuQuZ3i8H9R8dVc/8ejxs0/xo5CMiTIVj9ezCBYjIQqsSailPldCTddXsV7CU7cx5s2yB6qLq/kHK9p4eLrtUpDc55CJzj8jamaKySQSkbogGL9jLqRhm7jNFck+r59n7RznBhd/Rm/NRjrYmrSc2CH72kXWP8/PuPSxyrrVP9wiAUAi8cJwn0ZVvELClzTu2kTbLB5QOSWc7Gvwmri810AAAA","5":"data:image/webp;base64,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","6":"data:image/webp;base64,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","7":"data:image/webp;base64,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","8":"data:image/webp;base64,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","9":"data:image/webp;base64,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","10":"data:image/webp;base64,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","11":"data:image/webp;base64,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","12":"data:image/webp;base64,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"};
+      /*__EMBEDDED_GEMS_END__*/
+
+      /*__HIDE_EXTRACT_BTN_START__*/
+      const HIDE_EXTRACT_BTN = true;
+      /*__HIDE_EXTRACT_BTN_END__*/
+
+      // DOM 변형 전 초기 HTML 소스 스냅샷 저장 (깨끗한 index.html 생성용)
+      const INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      // ============================================================
+      // 1. 확정 상수 및 기본 데이터
+      // ============================================================
+      const STORAGE_KEY = 'gf_gem_calc_v11_realimg';
 
       const DEFAULT_REWARDS = {
-        1: 0, 2: 0, 3: 0, 4: 0,
+        1: 41, 2: 45, 3: 50, 4: 70,
         5: 87, 6: 100, 7: 108, 8: 116, 9: 125,
         10: 133, 11: 141, 12: 149, 13: 158, 14: 166, 15: 208
+      };
+
+      const DEFAULT_MARKET_PRICES = {
+        12: 12500000,
+        11: 6390000,
+        10: 2179000,
+        9: 736500,
+        8: 247000,
+        7: 77700,
+        6: 25700,
+        5: 8559,
+        4: 2860,
+        3: 950,
+        2: 310,
+        1: 106
       };
 
       const GEM_REQUIRED_LV1 = {
@@ -1264,42 +1310,69 @@
         11: 59049, 12: 118098
       };
 
-      // 첫 방문 시 모든 단계 0으로 시작
+      const DEFAULT_CROP_CFG = {
+        x: 11.2,
+        size: 10.6,
+        topY: 10.1,
+        botY: 52.3,
+        stepY: 6.9
+      };
+
       function createDefaultState() {
         const stages = {};
         for (let lv = 1; lv <= 15; lv++) {
           stages[lv] = { reward: DEFAULT_REWARDS[lv], chars: 0 };
         }
+        // 기본 18캐릭 예시 (11단 1, 9단 5, 7단 4, 5단 8 = 1,894/주)
+        stages[11].chars = 1;
+        stages[9].chars = 5;
+        stages[7].chars = 4;
+        stages[5].chars = 8;
+
+        const marketPrices = {};
+        for (let lv = 1; lv <= 12; lv++) {
+          marketPrices[lv] = DEFAULT_MARKET_PRICES[lv];
+        }
+
         return {
           stages: stages,
-          lv1GoldPrice: 110,
+          marketPrices: marketPrices,
+          priceMode: 'market', // 'market' | 'lv1'
           weeks: 12,
-          sortAsc: false, // 기본 15→5단계
-          showLowStages: false,
+          sortAsc: false,
+          showAllStages: false,
           editRewards: false,
           simFromStage: 5,
           simToStage: 6,
-          simCharCount: 0
+          simCharCount: 8,
+          customGems: {} // { 1..12: dataURL }
         };
       }
 
       let state = createDefaultState();
       let toastTimer = null;
+      let loadedScreenshotImg = null;
+      let workingGems = {}; // 모달 내 작업 중인 12개 보석 이미지 맵
 
       // ============================================================
-      // 2. 안전한 저장소 / URL 해시 / 클립보드 유틸
+      // 2. 저장소, URL 해시 및 클립보드 유틸
       // ============================================================
       function safeSaveState() {
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          // localStorage 차단 환경 무시
+          try {
+            const slim = Object.assign({}, state, { customGems: {} });
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+          } catch (e2) {
+            // 저장소 차단 환경 무시
+          }
         }
       }
 
       function encodeSharePayload(st) {
         try {
-          const compact = { c: {}, r: {}, g: st.lv1GoldPrice, w: st.weeks };
+          const compact = { c: {}, r: {}, m: st.priceMode, w: st.weeks };
           for (let lv = 1; lv <= 15; lv++) {
             if (st.stages[lv].chars > 0) compact.c[lv] = st.stages[lv].chars;
             if (st.stages[lv].reward !== DEFAULT_REWARDS[lv]) compact.r[lv] = st.stages[lv].reward;
@@ -1333,15 +1406,15 @@
                   next.stages[lv].reward = Math.max(0, parseInt(payload.r[lv], 10) || 0);
                 }
               }
-              if (payload.g !== undefined) next.lv1GoldPrice = Math.max(0, parseInt(payload.g, 10) || 0);
-              if (payload.w !== undefined) next.weeks = Math.max(1, Math.min(52, parseInt(payload.w, 10) || 12));
+              if (payload.m === 'lv1' || payload.m === 'market') next.priceMode = payload.m;
+              if (payload.w !== undefined) next.weeks = Math.max(1, Math.min(104, parseInt(payload.w, 10) || 12));
               next.simCharCount = next.stages[next.simFromStage].chars;
               state = next;
               return;
             }
           }
         } catch (e) {
-          // 해시 파싱 오류 무시
+          // 무시
         }
 
         // 2순위: localStorage 복원
@@ -1357,19 +1430,29 @@
                   merged.stages[lv].chars = Math.max(0, Math.min(36, parseInt(saved.stages[lv].chars, 10) || 0));
                 }
               }
-              merged.lv1GoldPrice = Math.max(0, parseInt(saved.lv1GoldPrice, 10) || 0);
-              merged.weeks = Math.max(1, Math.min(52, parseInt(saved.weeks, 10) || 12));
+              if (saved.marketPrices) {
+                for (let lv = 1; lv <= 12; lv++) {
+                  if (saved.marketPrices[lv] !== undefined) {
+                    merged.marketPrices[lv] = Math.max(0, parseInt(saved.marketPrices[lv], 10) || 0);
+                  }
+                }
+              }
+              merged.priceMode = saved.priceMode === 'lv1' ? 'lv1' : 'market';
+              merged.weeks = Math.max(1, Math.min(104, parseInt(saved.weeks, 10) || 12));
               merged.sortAsc = Boolean(saved.sortAsc);
-              merged.showLowStages = Boolean(saved.showLowStages);
+              merged.showAllStages = Boolean(saved.showAllStages);
               merged.editRewards = Boolean(saved.editRewards);
               merged.simFromStage = Math.max(1, Math.min(14, parseInt(saved.simFromStage, 10) || 5));
               merged.simToStage = Math.max(merged.simFromStage + 1, Math.min(15, parseInt(saved.simToStage, 10) || 6));
               merged.simCharCount = Math.max(0, Math.min(merged.stages[merged.simFromStage].chars, parseInt(saved.simCharCount, 10) || 0));
+              if (saved.customGems && typeof saved.customGems === 'object') {
+                merged.customGems = saved.customGems;
+              }
               state = merged;
             }
           }
         } catch (e) {
-          // localStorage 오류 무시
+          // 무시
         }
       }
 
@@ -1408,9 +1491,7 @@
         el.textContent = msg;
         el.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove('show');
-        }, 2100);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
 
       function fmtNum(n) {
@@ -1418,7 +1499,47 @@
       }
 
       // ============================================================
-      // 3. 보석 계산 및 등급별 배지 렌더러
+      // 3. 실제 보석 이미지 & 미니멀 등급 배지 폴백 렌더러
+      // ============================================================
+      function getGemLabel(lv) {
+        return lv >= 11 ? ('Lv.' + lv + ' 성휘') : ('Lv.' + lv + ' 광휘');
+      }
+
+      function getGradeKey(lv) {
+        if (lv <= 2) return 'uncommon';
+        if (lv <= 4) return 'rare';
+        if (lv <= 6) return 'epic';
+        if (lv <= 8) return 'legendary';
+        if (lv <= 10) return 'relic';
+        return 'ancient';
+      }
+
+      function getActiveGemSrc(lv) {
+        return (state.customGems && state.customGems[lv]) || (EMBEDDED_GEMS && EMBEDDED_GEMS[lv]) || '';
+      }
+
+      function renderGemIcon(lv, sizeClass, overrideSrc) {
+        const sc = sizeClass || 'gem-slot-sm';
+        const grade = getGradeKey(lv);
+        const src = overrideSrc !== undefined ? overrideSrc : getActiveGemSrc(lv);
+        const inner = src
+          ? '<img src="' + src + '" class="gem-img" alt="' + getGemLabel(lv) + '" />'
+          : '<span class="gem-fallback tabular-nums">Lv.' + lv + '</span>';
+        return '<span class="gem-slot ' + sc + ' grade-' + grade + '">' + inner + '</span>';
+      }
+
+      function renderGemInline(lv, sizeClass) {
+        const grade = getGradeKey(lv);
+        return (
+          '<span class="gem-inline">' +
+            renderGemIcon(lv, sizeClass || 'gem-slot-sm') +
+            '<span class="gem-name-text text-grade-' + grade + '">' + getGemLabel(lv) + '</span>' +
+          '</span>'
+        );
+      }
+
+      // ============================================================
+      // 4. 보석 합성 및 수익 계산 로직
       // ============================================================
       function getTotalChars() {
         let sum = 0;
@@ -1445,37 +1566,36 @@
         return list;
       }
 
-      function getGemShortName(level) {
-        return level >= 11 ? (level + '성휘') : (level + '광휘');
+      function calcGoldValue(totalLv1) {
+        if (totalLv1 <= 0) return 0;
+        if (state.priceMode === 'lv1') {
+          return totalLv1 * (state.marketPrices[1] || 0);
+        }
+        const synth = synthesizeGems(totalLv1);
+        let sum = 0;
+        for (let i = 0; i < synth.length; i++) {
+          sum += synth[i].count * (state.marketPrices[synth[i].level] || 0);
+        }
+        return sum;
       }
 
-      function getGemTierClass(level) {
-        if (level <= 2) return 'tier-uncommon';
-        if (level <= 4) return 'tier-rare';
-        if (level <= 6) return 'tier-epic';
-        if (level <= 8) return 'tier-legendary';
-        if (level <= 10) return 'tier-relic';
-        return 'tier-seonghwi';
-      }
-
-      function renderGemPill(level, count) {
-        const cls = getGemTierClass(level);
-        const cntHtml = (count !== null && count !== undefined)
-          ? ' <span class="gem-pill-cnt tabular-nums">×' + count + '</span>'
-          : '';
-        return '<span class="gem-pill ' + cls + '">' + getGemShortName(level) + cntHtml + '</span>';
+      function getGemDisplayPrice(lv) {
+        if (state.priceMode === 'lv1') {
+          return GEM_REQUIRED_LV1[lv] * (state.marketPrices[1] || 0);
+        }
+        return state.marketPrices[lv] || 0;
       }
 
       // ============================================================
-      // 4. 화면 렌더링
+      // 5. 화면 렌더링
       // ============================================================
       function renderStageList() {
         const container = document.getElementById('stageListContainer');
-        document.getElementById('sortLabel').textContent = state.sortAsc ? '정렬: 5→15단계' : '정렬: 15→5단계';
-        document.getElementById('toggleLowStagesText').textContent = state.showLowStages ? '1~4단계 접기 ▲' : '1~4단계 펼치기 ▼';
+        document.getElementById('filterLabel').textContent = state.showAllStages ? '표시: 전체 1~15' : '표시: 5~15만';
+        document.getElementById('sortLabel').textContent = state.sortAsc ? '정렬: 1→15' : '정렬: 15→1';
 
         const levels = [];
-        const minLv = state.showLowStages ? 1 : 5;
+        const minLv = state.showAllStages ? 1 : 5;
         if (state.sortAsc) {
           for (let lv = minLv; lv <= 15; lv++) levels.push(lv);
         } else {
@@ -1487,17 +1607,17 @@
           const lv = levels[i];
           const item = state.stages[lv];
           const prevReward = lv > 1 ? state.stages[lv - 1].reward : 0;
-          const diff = lv > 5 ? (item.reward - prevReward) : 0;
+          const diff = lv > 1 ? (item.reward - prevReward) : 0;
           const subtotal = item.chars * item.reward;
           const isActive = item.chars > 0;
 
           let badgeHtml = '';
-          if (lv === 6) badgeHtml = '<span class="badge-eff badge-eff-green">효율↑</span>';
-          if (lv === 15) badgeHtml = '<span class="badge-eff badge-eff-fire">최고효율</span>';
+          if (lv === 4 || lv === 5 || lv === 6) badgeHtml = '<span class="badge-eff badge-eff-green">효율↑</span>';
+          if (lv === 15) badgeHtml = '<span class="badge-eff badge-eff-fire">최고효율 🔥</span>';
 
           let diffHtml = '';
-          if (lv > 5 && diff > 0) {
-            const cls = lv === 15 ? 'delta-tag fire' : (lv === 6 ? 'delta-tag highlight' : 'delta-tag');
+          if (lv > 1 && diff > 0) {
+            const cls = lv === 15 ? 'delta-tag fire' : ((lv === 4 || lv === 5 || lv === 6) ? 'delta-tag highlight' : 'delta-tag');
             diffHtml = '<span class="' + cls + ' tabular-nums">(+' + diff + ')</span>';
           }
 
@@ -1512,10 +1632,7 @@
                   '<span class="stage-name">' + lv + '단계</span>' +
                   badgeHtml +
                 '</div>' +
-                '<div class="stage-reward-line">' +
-                  rewardControl +
-                  diffHtml +
-                '</div>' +
+                '<div class="stage-reward-line">' + rewardControl + diffHtml + '</div>' +
               '</div>' +
               '<div class="stage-controls">' +
                 '<div class="char-stepper">' +
@@ -1549,20 +1666,78 @@
         toSel.innerHTML = toHtml;
       }
 
+      function renderInvCards(synthList) {
+        if (!synthList || synthList.length === 0) {
+          return '<div class="empty-msg" style="grid-column:1/-1;">입력된 캐릭터가 없습니다.</div>';
+        }
+        return synthList.map(function (g) {
+          const unitPrice = getGemDisplayPrice(g.level);
+          const totalPrice = unitPrice * g.count;
+          const grade = getGradeKey(g.level);
+          return (
+            '<div class="inv-card">' +
+              renderGemIcon(g.level, 'gem-slot-md') +
+              '<div class="inv-meta">' +
+                '<div class="inv-title text-grade-' + grade + '">' + getGemLabel(g.level) + '</div>' +
+                '<div class="inv-qty tabular-nums">× ' + g.count + '</div>' +
+                '<div class="inv-price tabular-nums">' + fmtNum(totalPrice) + ' G</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderMarketTable() {
+        let html = '';
+        for (let lv = 12; lv >= 1; lv--) {
+          const price = state.marketPrices[lv] || 0;
+          let costTxt = '-';
+          let diffHtml = '<span class="diff-zero">-</span>';
+
+          if (lv >= 2) {
+            const mult = lv === 12 ? 2 : 3;
+            const prevCost = (state.marketPrices[lv - 1] || 0) * mult;
+            const diff = price - prevCost;
+            costTxt = fmtNum(prevCost) + ' G';
+            if (diff > 0) {
+              diffHtml = '<span class="diff-plus tabular-nums">+' + fmtNum(diff) + ' G (이득)</span>';
+            } else if (diff < 0) {
+              diffHtml = '<span class="diff-minus tabular-nums">' + fmtNum(diff) + ' G (손해)</span>';
+            } else {
+              diffHtml = '<span class="diff-zero">0 G</span>';
+            }
+          }
+
+          html +=
+            '<tr>' +
+              '<td>' + renderGemInline(lv, 'gem-slot-sm') + '</td>' +
+              '<td><input type="number" min="0" step="1" data-market-lv="' + lv + '" value="' + price + '" class="market-price-input tabular-nums" aria-label="' + getGemLabel(lv) + ' 시세" /></td>' +
+              '<td class="tabular-nums text-muted">' + costTxt + '</td>' +
+              '<td>' + diffHtml + '</td>' +
+            '</tr>';
+        }
+        document.getElementById('marketTableBody').innerHTML = html;
+      }
+
       function updateDashboard() {
         const totalChars = getTotalChars();
         const weeklyGems = getWeeklyTotalGems();
-        const goldRate = state.lv1GoldPrice;
-        const weeklyGold = weeklyGems * goldRate;
+        const weeklyGold = calcGoldValue(weeklyGems);
         const monthlyGold = weeklyGold * 4;
         const yearlyGold = weeklyGold * 52;
+
+        // 수익 계산 기준 토글 및 1레벨 -5/+5 바
+        document.getElementById('btnModeMarket').classList.toggle('active', state.priceMode === 'market');
+        document.getElementById('btnModeLv1').classList.toggle('active', state.priceMode === 'lv1');
+        document.getElementById('lv1StepperBar').classList.toggle('hidden', state.priceMode !== 'lv1');
+        document.getElementById('inputLv1Quick').value = state.marketPrices[1] || 0;
 
         // 모바일 상단 고정 미니 요약 바
         document.getElementById('stickyChars').textContent = fmtNum(totalChars) + '캐릭';
         document.getElementById('stickyGems').textContent = fmtNum(weeklyGems) + '개';
         document.getElementById('stickyGold').textContent = fmtNum(weeklyGold) + ' G';
 
-        // 3대 요약 카드
+        // 3대 KPI 카드
         document.getElementById('kpiTotalChars').textContent = fmtNum(totalChars);
         document.getElementById('inputCharsBadge').textContent = '총 ' + fmtNum(totalChars) + '캐릭';
 
@@ -1575,16 +1750,19 @@
         document.getElementById('kpiActiveChips').innerHTML = chipsHtml || '<span class="empty-msg">아래에서 단계별 캐릭터 수를 입력하세요.</span>';
 
         document.getElementById('kpiWeeklyGems').textContent = fmtNum(weeklyGems);
-        const weeklySynth = synthesizeGems(weeklyGems);
-        document.getElementById('kpiWeeklyPills').innerHTML = weeklySynth.length > 0
-          ? weeklySynth.map(function (g) { return renderGemPill(g.level, g.count); }).join('')
-          : '<span class="empty-msg">수급량 없음</span>';
+        document.getElementById('kpiMonthlyGems').textContent = fmtNum(weeklyGems * 4) + '개';
+        document.getElementById('kpiYearlyGems').textContent = fmtNum(weeklyGems * 52) + '개';
 
         document.getElementById('kpiWeeklyGold').textContent = fmtNum(weeklyGold);
         document.getElementById('kpiMonthlyGold').textContent = fmtNum(monthlyGold) + ' G';
         document.getElementById('kpiYearlyGold').textContent = fmtNum(yearlyGold) + ' G';
 
-        // ① 목표 보석별 소요 기간표 (8광휘~12성휘)
+        // ① 주간 보석 자동 합성 결과
+        const weeklySynth = synthesizeGems(weeklyGems);
+        document.getElementById('weeklyInvGrid').innerHTML = renderInvCards(weeklySynth);
+        document.getElementById('weeklySynthTotalGold').textContent = '합산 ' + fmtNum(weeklyGold) + ' G';
+
+        // ② 목표 보석별 소요 기간표 (Lv.8~12)
         const targetLevels = [8, 9, 10, 11, 12];
         let targetHtml = '';
         for (let i = 0; i < targetLevels.length; i++) {
@@ -1603,19 +1781,20 @@
           }
           targetHtml +=
             '<tr>' +
-              '<td>' + renderGemPill(lv, null) + '</td>' +
+              '<td>' + renderGemInline(lv, 'gem-slot-sm') + '</td>' +
+              '<td class="tabular-nums text-muted">' + fmtNum(req) + '개</td>' +
               '<td class="tabular-nums">' + theoryText + '</td>' +
               '<td class="tabular-nums text-cyan" style="font-weight:800;">' + realText + '</td>' +
               '<td class="tabular-nums text-emerald">' + surplusText + '</td>' +
-              '<td class="tabular-nums text-gold" style="font-weight:700;">' + fmtNum(req * goldRate) + ' G</td>' +
+              '<td class="tabular-nums text-gold" style="font-weight:700;">' + fmtNum(getGemDisplayPrice(lv)) + ' G</td>' +
             '</tr>';
         }
         document.getElementById('targetGemTableBody').innerHTML = targetHtml;
 
-        // ② 기간별 누적 시뮬레이터
+        // ③ 기간별 누적 시뮬레이터
         const weeks = state.weeks;
         const accGems = weeklyGems * weeks;
-        const accGold = accGems * goldRate;
+        const accGold = calcGoldValue(accGems);
         document.getElementById('accWeeksLabel').textContent = weeks + '주';
         document.getElementById('accTotalGems').textContent = fmtNum(accGems) + '개';
         document.getElementById('accTotalGold').textContent = fmtNum(accGold) + ' G';
@@ -1625,11 +1804,9 @@
         });
 
         const accSynth = synthesizeGems(accGems);
-        document.getElementById('accPillsWrap').innerHTML = accSynth.length > 0
-          ? accSynth.map(function (g) { return renderGemPill(g.level, g.count); }).join('')
-          : '<span class="empty-msg">캐릭터를 입력하면 누적 합성 결과가 표시됩니다.</span>';
+        document.getElementById('accInvGrid').innerHTML = renderInvCards(accSynth);
 
-        // ③ 단계 승급 시뮬레이터
+        // ④ 단계 승급 시뮬레이터
         renderSimSelects();
         const fromLv = state.simFromStage;
         const toLv = state.simToStage;
@@ -1666,7 +1843,8 @@
 
         const diffGems = validUpgrade ? (diffPerChar * moveCnt) : 0;
         const afterGems = Math.max(0, weeklyGems + diffGems);
-        const diffWeeklyGold = diffGems * goldRate;
+        const afterGold = calcGoldValue(afterGems);
+        const diffWeeklyGold = afterGold - weeklyGold;
         const diffYearlyGold = diffWeeklyGold * 52;
 
         document.getElementById('simBeforeAfter').textContent = fmtNum(weeklyGems) + ' → ' + fmtNum(afterGems) + '개';
@@ -1674,7 +1852,7 @@
         document.getElementById('simDiffWeeklyGold').textContent = (diffWeeklyGold >= 0 ? '+' : '') + fmtNum(diffWeeklyGold) + ' G';
         document.getElementById('simDiffYearlyGold').textContent = (diffYearlyGold >= 0 ? '+' : '') + fmtNum(diffYearlyGold) + ' G';
 
-        const simTargets = [9, 10, 11];
+        const simTargets = [10, 11];
         let simHtml = '';
         for (let i = 0; i < simTargets.length; i++) {
           const lv = simTargets[i];
@@ -1682,7 +1860,6 @@
           let beforeTxt = '-';
           let afterTxt = '-';
           let savedTxt = '-';
-
           if (weeklyGems > 0) {
             const bW = Math.ceil(req / weeklyGems);
             beforeTxt = fmtNum(bW) + '주차';
@@ -1695,10 +1872,9 @@
           } else if (afterGems > 0) {
             afterTxt = fmtNum(Math.ceil(req / afterGems)) + '주차';
           }
-
           simHtml +=
             '<tr>' +
-              '<td>' + renderGemPill(lv, null) + '</td>' +
+              '<td>' + renderGemInline(lv, 'gem-slot-sm') + '</td>' +
               '<td class="tabular-nums text-muted">' + beforeTxt + '</td>' +
               '<td class="tabular-nums text-cyan" style="font-weight:800;">' + afterTxt + '</td>' +
               '<td class="tabular-nums text-emerald" style="font-weight:800;">' + savedTxt + '</td>' +
@@ -1706,28 +1882,192 @@
         }
         document.getElementById('simCompareTableBody').innerHTML = simHtml;
 
-        // ④ 레벨별 이론 시세표 (7광휘~12성휘)
-        document.getElementById('priceRefRate').textContent = fmtNum(goldRate) + 'G';
-        let priceHtml = '';
-        for (let lv = 7; lv <= 12; lv++) {
-          const req = GEM_REQUIRED_LV1[lv];
-          priceHtml +=
-            '<div class="price-card">' +
-              '<div>' + renderGemPill(lv, null) + '</div>' +
-              '<div class="price-req tabular-nums">1레벨 × ' + fmtNum(req) + '</div>' +
-              '<div class="price-gold tabular-nums">' + fmtNum(req * goldRate) + ' G</div>' +
-            '</div>';
-        }
-        document.getElementById('gemPriceGrid').innerHTML = priceHtml;
+        // ⑤ 실시간 거래소 시세표
+        renderMarketTable();
       }
 
       // ============================================================
-      // 5. 결과 복사 요약 텍스트
+      // 6. 정밀 보석 이미지 추출 & 내장 index.html 다운로드 로직
+      // ============================================================
+      function getCropValues() {
+        return {
+          x: parseFloat(document.getElementById('slCropX').value),
+          size: parseFloat(document.getElementById('slCropSize').value),
+          topY: parseFloat(document.getElementById('slTopY').value),
+          botY: parseFloat(document.getElementById('slBotY').value),
+          stepY: parseFloat(document.getElementById('slStepY').value)
+        };
+      }
+
+      function syncCropSliderLabels() {
+        const c = getCropValues();
+        document.getElementById('valCropX').textContent = c.x.toFixed(1) + '%';
+        document.getElementById('valCropSize').textContent = c.size.toFixed(1) + '%';
+        document.getElementById('valTopY').textContent = c.topY.toFixed(1) + '%';
+        document.getElementById('valBotY').textContent = c.botY.toFixed(1) + '%';
+        document.getElementById('valStepY').textContent = c.stepY.toFixed(2) + '%';
+      }
+
+      function renderExtractedGrid() {
+        const grid = document.getElementById('extractedPreviewGrid');
+        let html = '';
+        for (let lv = 12; lv >= 1; lv--) {
+          const src = workingGems[lv] || '';
+          const grade = getGradeKey(lv);
+          html +=
+            '<div class="extracted-item">' +
+              renderGemIcon(lv, 'gem-slot-md', src) +
+              '<span class="text-grade-' + grade + '">Lv.' + lv + '</span>' +
+              '<label class="slot-replace-btn">' +
+                '<span>개별 교체</span>' +
+                '<input type="file" accept="image/*" data-slot-lv="' + lv + '" class="slot-file-input" style="display:none;" />' +
+              '</label>' +
+            '</div>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function runAutoCropPreview() {
+        syncCropSliderLabels();
+        const canvas = document.getElementById('cropOverlayCanvas');
+        const ctx = canvas.getContext('2d');
+
+        if (!loadedScreenshotImg) {
+          canvas.width = 320;
+          canvas.height = 220;
+          ctx.fillStyle = '#09090c';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#8b8b99';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('시세표 스크린샷을 올리면 자동 정렬됩니다', 160, 112);
+          renderExtractedGrid();
+          return;
+        }
+
+        const img = loadedScreenshotImg;
+        const maxDisplayW = 380;
+        const scale = Math.min(1, maxDisplayW / img.width);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const cfg = getCropValues();
+        const cropW = img.width * (cfg.size / 100);
+        const cropX = img.width * (cfg.x / 100);
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 96;
+        offCanvas.height = 96;
+        const offCtx = offCanvas.getContext('2d');
+
+        for (let idx = 0; idx < 12; idx++) {
+          const lv = 12 - idx;
+          const isTop = idx < 6;
+          const rowIdx = isTop ? idx : (idx - 6);
+          const yPct = isTop ? (cfg.topY + rowIdx * cfg.stepY) : (cfg.botY + rowIdx * cfg.stepY);
+          const cropY = img.height * (yPct / 100);
+
+          // 오버레이 가이드 박스 & 번호 표시
+          ctx.strokeStyle = isTop ? '#fbbf24' : '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(cropX * scale, cropY * scale, cropW * scale, cropW * scale);
+          ctx.fillStyle = isTop ? '#fbbf24' : '#38bdf8';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.fillText(String(lv), cropX * scale + 3, Math.max(11, cropY * scale + 11));
+
+          // 96x96 크롭
+          offCtx.clearRect(0, 0, 96, 96);
+          offCtx.drawImage(img, cropX, cropY, cropW, cropW, 0, 0, 96, 96);
+          let dataUrl = '';
+          try {
+            dataUrl = offCanvas.toDataURL('image/webp', 0.86);
+            if (!dataUrl || dataUrl.indexOf('data:image/webp') !== 0) {
+              dataUrl = offCanvas.toDataURL('image/png');
+            }
+          } catch (e) {
+            dataUrl = offCanvas.toDataURL('image/png');
+          }
+          workingGems[lv] = dataUrl;
+        }
+
+        renderExtractedGrid();
+      }
+
+      function handleScreenshotFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('이미지 파일을 선택해 주세요.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            loadedScreenshotImg = img;
+            runAutoCropPreview();
+            showToast('스크린샷에서 12개 보석 이미지를 추출했습니다.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function downloadEmbeddedHtml() {
+        const exportMap = {};
+        let count = 0;
+        for (let lv = 1; lv <= 12; lv++) {
+          const src = workingGems[lv] || getActiveGemSrc(lv);
+          if (src) {
+            exportMap[lv] = src;
+            count++;
+          }
+        }
+        if (count === 0) {
+          showToast('먼저 스크린샷을 올리거나 보석 이미지를 추출해 주세요.');
+          return;
+        }
+
+        const hideBtn = document.getElementById('chkHideExtractOnExport').checked;
+        let outHtml = INITIAL_HTML_SNAPSHOT;
+
+        const gemRegex = /\/\*__EMBEDDED_GEMS_START__\*\/[\s\S]*?\/\*__EMBEDDED_GEMS_END__\*\//;
+        const gemReplacement =
+          '/*__EMBEDDED_GEMS_START__*/\n      const EMBEDDED_GEMS = ' +
+          JSON.stringify(exportMap) +
+          ';\n      /*__EMBEDDED_GEMS_END__*/';
+
+        const hideRegex = /\/\*__HIDE_EXTRACT_BTN_START__\*\/[\s\S]*?\/\*__HIDE_EXTRACT_BTN_END__\*\//;
+        const hideReplacement =
+          '/*__HIDE_EXTRACT_BTN_START__*/\n      const HIDE_EXTRACT_BTN = ' +
+          (hideBtn ? 'true' : 'false') +
+          ';\n      /*__HIDE_EXTRACT_BTN_END__*/';
+
+        outHtml = outHtml.replace(gemRegex, function () { return gemReplacement; });
+        outHtml = outHtml.replace(hideRegex, function () { return hideReplacement; });
+
+        try {
+          const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          showToast('실제 보석 ' + count + '종이 내장된 index.html을 다운로드했습니다.');
+        } catch (e) {
+          showToast('파일 다운로드 중 오류가 발생했습니다.');
+        }
+      }
+
+      // ============================================================
+      // 7. 결과 복사 요약 텍스트
       // ============================================================
       function buildSummaryText() {
         const totalChars = getTotalChars();
         const weeklyGems = getWeeklyTotalGems();
-        const weeklyGold = weeklyGems * state.lv1GoldPrice;
+        const weeklyGold = calcGoldValue(weeklyGems);
         const synth = synthesizeGems(weeklyGems);
 
         const stageParts = [];
@@ -1736,14 +2076,18 @@
         }
 
         const synthStr = synth.length > 0
-          ? synth.map(function (g) { return getGemShortName(g.level) + ' ×' + g.count; }).join(' + ')
+          ? synth.map(function (g) { return getGemLabel(g.level) + ' ×' + g.count; }).join(' + ')
           : '없음';
+
+        const modeStr = state.priceMode === 'market'
+          ? '실제 시세표 기준'
+          : ('1레벨 ' + state.marketPrices[1] + 'G 단순 환산');
 
         const lines = [
           '[가디언 프론티어 보석 계산 결과]',
           '• 구성: 총 ' + totalChars + '캐릭 (' + (stageParts.join(', ') || '없음') + ')',
           '• 주간 수급: 1레벨 ' + fmtNum(weeklyGems) + '개 (' + synthStr + ')',
-          '• 예상 골드: 주간 ' + fmtNum(weeklyGold) + 'G / 월간 ' + fmtNum(weeklyGold * 4) + 'G (1레벨 ' + state.lv1GoldPrice + 'G 기준)'
+          '• 예상 수익: 주간 ' + fmtNum(weeklyGold) + 'G / 월간 ' + fmtNum(weeklyGold * 4) + 'G (' + modeStr + ')'
         ];
 
         if (weeklyGems > 0) {
@@ -1755,17 +2099,22 @@
       }
 
       // ============================================================
-      // 6. 이벤트 바인딩 및 초기화
+      // 8. 이벤트 바인딩 및 초기화
       // ============================================================
       function syncInputsFromState() {
-        document.getElementById('lv1GoldInput').value = state.lv1GoldPrice;
         document.getElementById('customWeeksInput').value = state.weeks;
         document.getElementById('customWeeksSlider').value = state.weeks;
         document.getElementById('chkEditRewards').checked = state.editRewards;
       }
 
       function bindEvents() {
-        // 결과 복사 / 링크 복사
+        // 공유용 완성본 플래그가 켜져 있으면 상단 추출 버튼 숨김
+        if (HIDE_EXTRACT_BTN) {
+          const btnExt = document.getElementById('btnOpenExtract');
+          if (btnExt) btnExt.classList.add('hidden');
+        }
+
+        // 상단 공유 버튼
         document.getElementById('btnCopySummary').addEventListener('click', function () {
           const ok = safeCopyText(buildSummaryText());
           showToast(ok ? '계산 결과 요약이 복사되었습니다.' : '복사에 실패했습니다.');
@@ -1778,7 +2127,37 @@
           showToast(ok ? '세팅 공유 링크가 복사되었습니다.' : '링크 복사에 실패했습니다.');
         });
 
-        // 퀵 프리셋
+        // 수익 계산 기준 토글 & 1레벨 -5/+5 조절
+        document.getElementById('btnModeMarket').addEventListener('click', function () {
+          state.priceMode = 'market';
+          safeSaveState();
+          updateDashboard();
+        });
+        document.getElementById('btnModeLv1').addEventListener('click', function () {
+          state.priceMode = 'lv1';
+          safeSaveState();
+          updateDashboard();
+        });
+
+        function adjustLv1Price(val) {
+          state.marketPrices[1] = Math.max(0, parseInt(val, 10) || 0);
+          safeSaveState();
+          updateDashboard();
+        }
+        document.getElementById('btnLv1Minus5').addEventListener('click', function () {
+          adjustLv1Price((state.marketPrices[1] || 0) - 5);
+        });
+        document.getElementById('btnLv1Plus5').addEventListener('click', function () {
+          adjustLv1Price((state.marketPrices[1] || 0) + 5);
+        });
+        document.getElementById('inputLv1Quick').addEventListener('change', function (e) {
+          adjustLv1Price(e.target.value);
+        });
+        document.getElementById('inputLv1Quick').addEventListener('focus', function (e) {
+          e.target.select();
+        });
+
+        // 빠른 프리셋
         document.getElementById('btnPresetZero').addEventListener('click', function () {
           for (let lv = 1; lv <= 15; lv++) state.stages[lv].chars = 0;
           state.simCharCount = 0;
@@ -1790,16 +2169,16 @@
 
         document.getElementById('btnPreset6').addEventListener('click', function () {
           for (let lv = 1; lv <= 15; lv++) state.stages[lv].chars = 0;
-          state.stages[11].chars = 1;
-          state.stages[9].chars = 2;
-          state.stages[7].chars = 3;
-          state.simFromStage = 7;
-          state.simToStage = 9;
+          state.stages[9].chars = 1;
+          state.stages[7].chars = 2;
+          state.stages[5].chars = 3;
+          state.simFromStage = 5;
+          state.simToStage = 6;
           state.simCharCount = 3;
           safeSaveState();
           renderStageList();
           updateDashboard();
-          showToast('6캐릭 예시를 불러왔습니다.');
+          showToast('6캐릭 예시(9단 1, 7단 2, 5단 3)를 적용했습니다.');
         });
 
         document.getElementById('btnPreset18').addEventListener('click', function () {
@@ -1814,10 +2193,16 @@
           safeSaveState();
           renderStageList();
           updateDashboard();
-          showToast('18캐릭 예시(주간 1,894개)를 불러왔습니다.');
+          showToast('18캐릭 예시(주간 1,894개)를 적용했습니다.');
         });
 
-        // 정렬 / 보상 수정 / 1~4단계 토글
+        // 필터 / 정렬 / 보상 수정
+        document.getElementById('btnToggleFilter').addEventListener('click', function () {
+          state.showAllStages = !state.showAllStages;
+          safeSaveState();
+          renderStageList();
+        });
+
         document.getElementById('btnToggleSort').addEventListener('click', function () {
           state.sortAsc = !state.sortAsc;
           safeSaveState();
@@ -1826,12 +2211,6 @@
 
         document.getElementById('chkEditRewards').addEventListener('change', function (e) {
           state.editRewards = e.target.checked;
-          safeSaveState();
-          renderStageList();
-        });
-
-        document.getElementById('btnToggleLowStages').addEventListener('click', function () {
-          state.showLowStages = !state.showLowStages;
           safeSaveState();
           renderStageList();
         });
@@ -1875,24 +2254,29 @@
           }
         });
 
-        // 1레벨 시세 조절
-        function setGoldPrice(val) {
-          state.lv1GoldPrice = Math.max(0, parseInt(val, 10) || 0);
-          document.getElementById('lv1GoldInput').value = state.lv1GoldPrice;
+        // 실시간 시세표 편집
+        const marketTbody = document.getElementById('marketTableBody');
+        marketTbody.addEventListener('focusin', function (e) {
+          if (e.target.classList.contains('market-price-input')) e.target.select();
+        });
+        marketTbody.addEventListener('change', function (e) {
+          if (!e.target.classList.contains('market-price-input')) return;
+          const lv = parseInt(e.target.getAttribute('data-market-lv'), 10);
+          state.marketPrices[lv] = Math.max(0, parseInt(e.target.value, 10) || 0);
           safeSaveState();
           updateDashboard();
-        }
-        document.getElementById('lv1GoldInput').addEventListener('input', function (e) { setGoldPrice(e.target.value); });
-        document.getElementById('lv1GoldInput').addEventListener('focus', function (e) { e.target.select(); });
-        document.querySelectorAll('.gold-step-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setGoldPrice(state.lv1GoldPrice + parseInt(btn.getAttribute('data-gold-delta'), 10));
-          });
+        });
+
+        document.getElementById('btnResetMarket').addEventListener('click', function () {
+          for (let lv = 1; lv <= 12; lv++) state.marketPrices[lv] = DEFAULT_MARKET_PRICES[lv];
+          safeSaveState();
+          updateDashboard();
+          showToast('실제 시세표 기본값으로 복원했습니다.');
         });
 
         // 기간별 누적 시뮬레이터
         function setWeeks(val) {
-          state.weeks = Math.max(1, Math.min(52, parseInt(val, 10) || 1));
+          state.weeks = Math.max(1, Math.min(104, parseInt(val, 10) || 1));
           document.getElementById('customWeeksInput').value = state.weeks;
           document.getElementById('customWeeksSlider').value = state.weeks;
           safeSaveState();
@@ -1951,7 +2335,117 @@
           safeSaveState();
           renderStageList();
           updateDashboard();
-          showToast(f + '단계 ' + c + '캐릭을 ' + t + '단계로 적용했습니다.');
+          showToast(f + '단계 ' + c + '캐릭을 ' + t + '단계로 반영했습니다.');
+        });
+
+        // 보석 이미지 추출 & 내장 모달 제어
+        const modal = document.getElementById('extractModal');
+        document.getElementById('btnOpenExtract').addEventListener('click', function () {
+          workingGems = {};
+          for (let lv = 1; lv <= 12; lv++) {
+            const cur = getActiveGemSrc(lv);
+            if (cur) workingGems[lv] = cur;
+          }
+          modal.classList.remove('hidden');
+          runAutoCropPreview();
+        });
+        document.getElementById('btnCloseExtract').addEventListener('click', function () {
+          modal.classList.add('hidden');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+
+        // 드래그 앤 드롭 & 파일 선택
+        const dropzone = document.getElementById('dropzone');
+        dropzone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', function () {
+          dropzone.classList.remove('dragover');
+        });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleScreenshotFile(file);
+        });
+
+        document.getElementById('screenshotFileInput').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleScreenshotFile(file);
+          e.target.value = '';
+        });
+
+        // 5종 크롭 슬라이더 실시간 반영
+        ['slCropX', 'slCropSize', 'slTopY', 'slBotY', 'slStepY'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', runAutoCropPreview);
+        });
+
+        document.getElementById('btnResetCropSliders').addEventListener('click', function () {
+          document.getElementById('slCropX').value = DEFAULT_CROP_CFG.x;
+          document.getElementById('slCropSize').value = DEFAULT_CROP_CFG.size;
+          document.getElementById('slTopY').value = DEFAULT_CROP_CFG.topY;
+          document.getElementById('slBotY').value = DEFAULT_CROP_CFG.botY;
+          document.getElementById('slStepY').value = DEFAULT_CROP_CFG.stepY;
+          runAutoCropPreview();
+        });
+
+        // 개별 슬롯 이미지 교체
+        document.getElementById('extractedPreviewGrid').addEventListener('change', function (e) {
+          if (!e.target.classList.contains('slot-file-input')) return;
+          const lv = parseInt(e.target.getAttribute('data-slot-lv'), 10);
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const c = document.createElement('canvas');
+              c.width = 96;
+              c.height = 96;
+              c.getContext('2d').drawImage(img, 0, 0, 96, 96);
+              workingGems[lv] = c.toDataURL('image/webp', 0.86);
+              renderExtractedGrid();
+              showToast('Lv.' + lv + ' 보석 이미지를 개별 교체했습니다.');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // 버튼 1: 현재 화면에 적용
+        document.getElementById('btnApplyExtracted').addEventListener('click', function () {
+          let cnt = 0;
+          for (let lv = 1; lv <= 12; lv++) {
+            if (workingGems[lv]) {
+              state.customGems[lv] = workingGems[lv];
+              cnt++;
+            }
+          }
+          if (cnt === 0) {
+            showToast('적용할 보석 이미지가 없습니다. 먼저 스크린샷을 선택하세요.');
+            return;
+          }
+          safeSaveState();
+          updateDashboard();
+          modal.classList.add('hidden');
+          showToast('실제 보석 이미지 ' + cnt + '종을 화면에 적용했습니다.');
+        });
+
+        // 버튼 2: 실제 보석 내장 index.html 다운로드
+        document.getElementById('btnDownloadEmbedded').addEventListener('click', downloadEmbeddedHtml);
+
+        // 버튼 3: 이미지 초기화
+        document.getElementById('btnResetIcons').addEventListener('click', function () {
+          state.customGems = {};
+          workingGems = {};
+          loadedScreenshotImg = null;
+          safeSaveState();
+          updateDashboard();
+          runAutoCropPreview();
+          showToast('저장된 커스텀 보석 이미지를 초기화했습니다.');
         });
       }
 
@@ -1963,7 +2457,4 @@
         bindEvents();
       });
     })();
-  </script>
-</body>
-</html>
-```
+  </script></body></html>
