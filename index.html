@@ -5,7 +5,7 @@
   <title>가디언 프론티어 보석 계산기</title>
 
   <!-- PWA / 모바일 웹앱 메타 태그 -->
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="only dark">
 <meta name="supported-color-schemes" content="dark">
   <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,6 +55,15 @@ img {
   filter: none !important;
   -webkit-filter: none !important;
   forced-color-adjust: none !important;
+}
+:root {
+  color-scheme: only dark;
+}
+@media (prefers-color-scheme: dark) {
+  html, body {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
 }
 
   </style>
