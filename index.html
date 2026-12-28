@@ -2512,4 +2512,43 @@ img {
         bindEvents();
       });
     })();
-  </script></body></html>
+  </script>
+<script>
+(function() {
+  function swapToCanvas(img) {
+    if (!img || img.dataset.cvSwapped) return;
+    img.dataset.cvSwapped = '1';
+    function draw() {
+      if (!img.parentNode || !img.naturalWidth) return;
+      var cs = getComputedStyle(img);
+      var cv = document.createElement('canvas');
+      cv.width = img.naturalWidth;
+      cv.height = img.naturalHeight;
+      cv.className = img.className;
+      cv.style.cssText = img.style.cssText;
+      if (cs.width && cs.width !== '0px' && cs.width !== 'auto') cv.style.width = cs.width;
+      if (cs.height && cs.height !== '0px' && cs.height !== 'auto') cv.style.height = cs.height;
+      cv.style.display = cs.display === 'inline' ? 'inline-block' : cs.display;
+      cv.style.borderRadius = cs.borderRadius;
+      cv.getContext('2d').drawImage(img, 0, 0);
+      img.replaceWith(cv);
+    }
+    if (img.complete && img.naturalWidth) draw();
+    else img.addEventListener('load', draw, { once: true });
+  }
+  function scan(root) {
+    (root.querySelectorAll ? root.querySelectorAll('img[src^="data:image"]') : []).forEach(swapToCanvas);
+  }
+  new MutationObserver(function(muts) {
+    muts.forEach(function(m) {
+      m.addedNodes.forEach(function(n) {
+        if (n.nodeType !== 1) return;
+        if (n.tagName === 'IMG' && (n.getAttribute('src') || '').indexOf('data:image') === 0) swapToCanvas(n);
+        else scan(n);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+  scan(document);
+})();
+</script>
+</body></html>
